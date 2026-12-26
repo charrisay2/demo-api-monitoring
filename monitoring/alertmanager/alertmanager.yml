@@ -1,0 +1,16 @@
+# Cấu hình Alertmanager: gửi cảnh báo về Telegram
+# Thay <BOT_TOKEN> bằng token BotFather cấp và <CHAT_ID> bằng số chat_id của bạn
+route:
+  receiver: telegram
+  group_by: ['alertname']   # gom các alert cùng tên vào 1 tin nhắn
+  group_wait: 30s           # đợi 30s gom alert rồi mới gửi tin đầu
+  group_interval: 5m
+  repeat_interval: 3h       # alert chưa xử lý → 3 tiếng nhắc lại 1 lần
+
+receivers:
+  - name: telegram
+    telegram_configs:
+      - bot_token: '<BOT_TOKEN>'   # ← token BotFather cấp
+        chat_id: <CHAT_ID>         # ← SỐ, không bọc dấu nháy
+        parse_mode: 'HTML'
+        send_resolved: true        # hết sự cố → tự gửi tin "RESOLVED" ✅
